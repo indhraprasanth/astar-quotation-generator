@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#741b24">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>A STAR ENTERPRISES | Quotation Generator</title>
+<style>
+:root{--red:#8b1e2d;--green:#174b38;--ink:#20252b;--muted:#69727d;--line:#e1e5e9;--bg:#f3f5f7;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+header{background:linear-gradient(115deg,#65151f,#9d2934);color:white;padding:22px max(16px,calc((100% - 1100px)/2));}
+header .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8}header h1{font-size:25px;margin:6px 0 3px;letter-spacing:.5px}header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:1100px;margin:20px auto;padding:0 14px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #15202b08}
+h2{font-size:16px;margin:0 0 14px;color:#252b31}h3{font-size:13px;margin:0 0 10px;color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:11px;font-weight:700;color:#56616c;letter-spacing:.3px}
+input,textarea{width:100%;border:1px solid #d7dde2;border-radius:8px;padding:10px 11px;font:16px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"lnum" 1,"tnum" 1;color:#20252b;background:#fff;min-width:0;min-height:44px}
+textarea{resize:vertical;min-height:64px}input:focus,textarea:focus{outline:2px solid #8b1e2d24;border-color:var(--red)}
+button,.linkbtn{border:0;border-radius:8px;padding:10px 13px;font:700 14px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums lining-nums;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.primary{background:var(--red);color:#fff}.secondary{background:#eef2f4;color:#26313a}.outline{background:white;border:1px solid #d7dde2;color:#303943}.danger{background:#fff0f0;color:#a11f2b}.green{background:var(--green);color:white}
+button:active,.linkbtn:active{transform:translateY(1px)}
+.linkbtn[aria-disabled="true"]{opacity:.45}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.small{padding:7px 9px;font-size:12px}
+.rowitem{display:grid;grid-template-columns:minmax(0,1fr) 68px 118px auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f2}.rowitem:last-child{border:0}
+.rowitem input{padding:9px}.rowitem .qty{text-align:right}.ratewrap{display:flex;align-items:center;background:#fff;border:1px solid #d7dde2;border-radius:8px;min-height:44px;overflow:hidden}.ratewrap:before{content:"Rs.";flex:none;padding-left:9px;font-size:13px;color:#65717c}.ratewrap input{flex:1 1 auto;min-width:0;border:0;border-radius:0;padding:9px 8px 9px 3px;text-align:right;min-height:42px}.ratewrap:focus-within{outline:2px solid #8b1e2d24;border-color:var(--red)}.ratewrap input:focus{outline:none}
+.rowhead{display:grid;grid-template-columns:minmax(0,1fr) 68px 118px auto;gap:8px;font-size:11px;font-weight:700;color:#56616c;letter-spacing:.3px;padding-bottom:2px}
+.rowhead span:nth-child(2),.rowhead span:nth-child(3){text-align:right}
+.termitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #edf0f2}
+.muted{font-size:12px;color:var(--muted);line-height:1.5}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.previewhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.previewpaper{background:white;border:1px solid #dfe3e7;box-shadow:0 4px 20px #15202b12;padding:24px 20px;min-height:440px;overflow:hidden;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.paper-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--green);font-weight:bold}.paper-title{text-align:center;margin:12px 0 14px}.paper-title h2{font-size:21px;color:var(--red);margin:0 0 4px;overflow-wrap:anywhere}.paper-title p{font-size:10px;color:var(--green);margin:3px;overflow-wrap:anywhere}
+.paper-rule{height:2px;background:var(--red);margin:12px 0}.paper-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;margin:10px 0}.paper-customer{font-size:10px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.paper-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px;margin-top:10px}.paper-table th{background:#edf2ef;color:#174b38;text-align:left;padding:7px 5px;border:1px solid #d9e1dc}.paper-table td{padding:6px 5px;border:1px solid #e1e5e9;overflow-wrap:anywhere}.paper-table td.num,.paper-table th.num{text-align:right;white-space:nowrap}
+.paper-total{text-align:right;font-size:10px;line-height:1.7;margin-top:12px}.paper-terms{font-size:9px;line-height:1.55;margin-top:18px;overflow-wrap:anywhere}.paper-sign{text-align:right;font-size:10px;font-weight:bold;margin-top:35px;line-height:1.6;color:#26313a}
+.preview-note{font-size:11px;color:var(--muted);margin-top:9px}.hidden{display:none!important}
+#status{margin-top:10px;font-weight:600;color:#3d4740}
+.copybox{margin-top:12px}.copybox label{display:block;font-size:12px;font-weight:700;color:#56616c;margin-bottom:5px}.copybox textarea{font-size:14px;min-height:110px}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);background:#20252b;color:white;padding:10px 14px;border-radius:9px;font-size:13px;z-index:9;max-width:90%;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.previewpaper{padding:18px 13px}.previewpanel{order:2}.editor{order:1}header{padding:18px 16px}header h1{font-size:22px}}
+@media(max-width:420px){main{padding-left:10px;padding-right:10px}.panel{padding:13px}.grid2{grid-template-columns:1fr}.rowitem,.rowhead{grid-template-columns:minmax(0,1fr) 52px 106px auto;gap:5px}.rowitem input{padding:8px 6px}.ratewrap:before{padding-left:7px}.ratewrap input{padding:8px 7px 8px 3px}.actions button,.actions a{flex:1 1 42%}.previewpaper{padding:14px 9px}.paper-title h2{font-size:18px}.paper-table{font-size:8.5px}.paper-table th,.paper-table td{padding:5px 3px}}
+@media print{body{background:white}.editor,header,.previewhead,.preview-note,.toast{display:none!important}.layout{display:block}main{margin:0;padding:0}.previewpaper{border:0;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Business document suite</div><h1>A STAR ENTERPRISES</h1><p>Dealers in All Kinds of Scraps · Quotation Generator</p></header>
+<main>
+<div class="layout">
+<section class="editor">
+<div class="panel">
+<h2>Quotation details</h2>
+<div class="grid2">
+<div class="field"><label for="qdate">QUOTATION DATE</label><input id="qdate" type="date"></div>
+<div class="field"><label for="qno">QUOTATION NUMBER</label><input id="qno" placeholder="Optional reference" autocomplete="off"></div>
+</div>
+<div class="field"><label for="cname">CUSTOMER NAME</label><input id="cname" placeholder="Enter customer / company name" autocomplete="organization"></div>
+<div class="field"><label for="caddress">CUSTOMER ADDRESS</label><textarea id="caddress" placeholder="Enter customer address"></textarea></div>
+<div class="field"><label for="cinfo">ADDITIONAL INFORMATION</label><textarea id="cinfo" placeholder="Contact person, delivery details, notes..."></textarea></div>
+</div>
+<div class="panel">
+<h2>Materials and rates</h2>
+<p class="muted">Enter the rate as a number only. It will be shown as “Rs. [rate] + GST”. Quantity defaults to 1 — change it if needed.</p>
+<div class="rowhead" aria-hidden="true"><span>MATERIAL</span><span>QTY</span><span>RATE</span><span></span></div>
+<div id="materials"></div>
+<div class="toolbar"><button type="button" class="primary" id="addMaterial">＋ Add Material</button></div>
+</div>
+<div class="panel">
+<h2>Terms and conditions</h2><div id="terms"></div>
+<div class="toolbar"><button type="button" class="secondary" id="addTerm">＋ Add Term</button></div>
+</div>
+<div class="panel">
+<h2>Company settings</h2>
+<p class="muted">These details are saved on this device. Your friend will have their own separate settings on their phone.</p>
+<div class="field"><label for="companyName">COMPANY NAME</label><input id="companyName"></div>
+<div class="field"><label for="tagline">TAGLINE</label><input id="tagline"></div>
+<div class="field"><label for="companyAddress">ADDRESS</label><textarea id="companyAddress"></textarea></div>
+<div class="grid2">
+<div class="field"><label for="gst">GST NUMBER</label><input id="gst" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+<div class="field"><label for="cell">CELL NUMBER</label><input id="cell" type="tel" autocomplete="tel"></div>
+</div>
+<div class="actions"><button type="button" class="secondary" id="saveSettings">Save company settings</button><button type="button" class="outline" id="resetDefaults">Restore defaults</button></div>
+</div>
+<div class="panel">
+<h2>PDF and sharing</h2>
+<div class="actions">
+<button type="button" class="primary" id="generate">Generate PDF &amp; Preview</button>
+<a class="linkbtn secondary" id="download" download="A-Star-Quotation.pdf">Download PDF</a>
+<a class="linkbtn secondary" id="openPdf" target="_blank" rel="noopener">Open PDF</a>
+<a class="linkbtn outline" id="printPdf" target="_blank" rel="noopener">Print PDF</a>
+<button type="button" class="green" id="sharePdf">Share</button>
+<a class="linkbtn outline" id="whatsapp" href="https://api.whatsapp.com/send?text=" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" class="outline" id="copyText">Copy quotation text</button>
+</div>
+<p class="muted" style="margin-top:12px">On iPhone, tap Share to send the PDF through the share sheet (choose WhatsApp there). If sharing is unavailable inside an app, tap Open PDF, then the iOS Share icon to save, print or send it. WhatsApp sends the quotation as a text message. If buttons seem blocked inside WhatsApp, open this page in Safari.</p>
+<div id="status" class="muted" role="status" aria-live="polite"></div>
+<div class="copybox hidden" id="copyBox">
+<label for="copyArea">Quotation text — press and hold to copy, then paste it in WhatsApp</label>
+<textarea id="copyArea" readonly></textarea>
+</div>
+</div>
+</section>
+<section class="previewpanel">
+<div class="previewhead"><h2 style="margin:0">Quotation preview</h2><span class="muted" id="pageCount">Not generated</span></div>
+<div id="preview" class="previewpaper">
+<div class="paper-top"><span>GST NO: 33DIMPA8924E1ZD</span><span>CELL: 8248868652</span></div>
+<div class="paper-title"><h2>A STAR ENTERPRISES</h2><p>Dealers in All Kinds of Scraps</p><p>S.No 451 Bajanai Kovil Street, Ayanambakkam, Chennai - 600 095</p></div>
+<div class="paper-rule"></div><p style="text-align:center;font-size:12px;font-weight:bold">QUOTATION</p>
+<p class="muted">Complete the details and tap “Generate PDF &amp; Preview” to build your quotation.</p>
+</div>
+<p class="preview-note">Preview is rendered directly on this page, not inside an embedded PDF frame.</p>
+</section>
+</div>
+</main>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var KEY="astar_quotation_app_v1";
+var defaults={
+company:{name:"A STAR ENTERPRISES",tagline:"Dealers in All Kinds of Scraps",address:"S.No 451 Bajanai Kovil Street, Ayanambakkam, Chennai - 600 095",gst:"33DIMPA8924E1ZD",cell:"8248868652"},
+materials:[
+{name:"HR Scrap/Kg",rate:"37.50",qty:"1"},{name:"GI Scrap/Kg",rate:"34.50",qty:"1"},{name:"CR Scrap/Kg",rate:"38.50",qty:"1"},{name:"SS Scrap/Kg",rate:"60",qty:"1"},{name:"Aluminium Scrap/Kg",rate:"200",qty:"1"}
+],
+terms:["Rates are quoted exclusive of GST. GST will be charged extra as applicable.","Material quantity and quality will be verified at the time of weighing / inspection.","Quotation is subject to confirmation and availability."]
+};
+var state=loadState(),pdfBlob=null,pdfUrl=null,lastText="";
+function $(id){return document.getElementById(id)}
+function loadState(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.company&&Array.isArray(x.materials)&&Array.isArray(x.terms))return x}catch(e){}return JSON.parse(JSON.stringify(defaults))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
+function say(s){$("status").textContent=s;$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(say.t);say.t=setTimeout(function(){$("toast").classList.add("hidden")},3200)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(v){var n=Number(v);return Number.isFinite(n)?n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"0.00"}
+function renderMaterials(){
+ $("materials").innerHTML="";
+ state.materials.forEach(function(m,i){
+ var d=document.createElement("div");d.className="rowitem";
+ d.innerHTML='<input aria-label="Material '+(i+1)+' name" value="'+esc(m.name)+'" data-i="'+i+'" data-k="name" autocomplete="off"><input class="qty" aria-label="Material '+(i+1)+' quantity" inputmode="decimal" value="'+esc(m.qty==null?"1":m.qty)+'" data-i="'+i+'" data-k="qty" autocomplete="off"><div class="ratewrap"><input aria-label="Material '+(i+1)+' rate in rupees" inputmode="decimal" value="'+esc(m.rate)+'" data-i="'+i+'" data-k="rate" autocomplete="off"></div><button type="button" class="danger small" data-del="'+i+'" aria-label="Delete material '+(i+1)+'">Delete</button>';
+ $("materials").appendChild(d);
+ });
+ if(!state.materials.length)$("materials").innerHTML='<p class="muted">No materials yet. Tap “Add Material” to add the first one.</p>';
+}
+function renderTerms(){
+ $("terms").innerHTML="";
+ state.terms.forEach(function(t,i){var d=document.createElement("div");d.className="termitem";d.innerHTML='<input aria-label="Term '+(i+1)+'" value="'+esc(t)+'" data-term="'+i+'"><button type="button" class="danger small" data-term-del="'+i+'" aria-label="Delete term '+(i+1)+'">Delete</button>';$("terms").appendChild(d)});
+ if(!state.terms.length)$("terms").innerHTML='<p class="muted">No terms. Tap “Add Term” if you want to include any.</p>';
+}
+function fillCompany(){var map={name:"companyName",tagline:"tagline",address:"companyAddress",gst:"gst",cell:"cell"};Object.keys(map).forEach(function(k){$(map[k]).value=state.company[k]||""})}
+function readCompany(){state.company={name:$("companyName").value.trim(),tagline:$("tagline").value.trim(),address:$("companyAddress").value.trim(),gst:$("gst").value.trim().toUpperCase(),cell:$("cell").value.trim()};return persist()}
+function focusLast(containerSel,inputSel){var inputs=document.querySelectorAll(containerSel+" "+inputSel);var el=inputs[inputs.length-1];if(el){try{el.focus({preventScroll:true})}catch(e){el.focus()}el.scrollIntoView({block:"nearest"});if(el.select)el.select()}}
+$("materials").addEventListener("input",function(e){var el=e.target;if(el.dataset&&el.dataset.i!==undefined){state.materials[+el.dataset.i][el.dataset.k]=el.value;persist()}});
+$("materials").addEventListener("click",function(e){var i=e.target.dataset?e.target.dataset.del:undefined;if(i!==undefined){state.materials.splice(+i,1);renderMaterials();persist();scheduleRefresh();say("Material removed.")}});
+$("terms").addEventListener("input",function(e){if(e.target.dataset&&e.target.dataset.term!==undefined){state.terms[+e.target.dataset.term]=e.target.value;persist()}});
+$("terms").addEventListener("click",function(e){var i=e.target.dataset?e.target.dataset.termDel:undefined;if(i!==undefined){state.terms.splice(+i,1);renderTerms();persist();scheduleRefresh();say("Term removed.")}});
+$("addMaterial").onclick=function(){state.materials.push({name:"New Material",rate:"0",qty:"1"});renderMaterials();persist();scheduleRefresh();focusLast("#materials","input[data-k='name']");say("Material added. Type the name and rate.")};
+$("addTerm").onclick=function(){state.terms.push("New term");renderTerms();persist();scheduleRefresh();focusLast("#terms","input[data-term]");say("Term added. Type the term or condition.")};
+$("saveSettings").onclick=function(){var ok=readCompany();scheduleRefresh();say(ok?"Company settings saved on this device.":"Could not save on this device. Check browser storage settings.")};
+var resetArmed=false,resetTimer=null;
+$("resetDefaults").onclick=function(){
+ if(!resetArmed){resetArmed=true;this.textContent="Tap again to confirm restore";say("Tap “Tap again to confirm restore” to replace company details, materials and terms with the defaults.");var btn=this;clearTimeout(resetTimer);resetTimer=setTimeout(function(){resetArmed=false;btn.textContent="Restore defaults"},4000);return}
+ clearTimeout(resetTimer);resetArmed=false;this.textContent="Restore defaults";
+ state=JSON.parse(JSON.stringify(defaults));var ok=persist();fillCompany();renderMaterials();renderTerms();scheduleRefresh();
+ say(ok?"Default details restored.":"Defaults restored on screen, but could not be saved on this device.");
+};
+function collect(){
+ readCompany();
+ var materials=state.materials.filter(function(m){return String(m.name||"").trim()||String(m.rate||"").trim()}).map(function(m){return{name:String(m.name||"").trim()||"Material",rate:Math.max(0,Number(m.rate)||0),qty:Math.max(0,Number(m.qty)||1)}});
+ return {company:state.company,materials:materials,terms:state.terms.filter(function(t){return String(t).trim()}),date:$("qdate").value||today(),no:$("qno").value.trim(),customer:$("cname").value.trim(),address:$("caddress").value.trim(),info:$("cinfo").value.trim()};
+}
+function total(d){return d.materials.reduce(function(s,m){return s+m.rate*m.qty},0)}
+function dateDisplay(s){if(!s)return "";var a=s.split("-");return a.length===3?a[2]+"/"+a[1]+"/"+a[0]:s}
+function renderPreview(d){
+ var rows=d.materials.map(function(m,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(m.name)+'</td><td class="num">'+money(m.qty)+'</td><td class="num">Rs. '+money(m.rate)+' + GST</td><td class="num">Rs. '+money(m.rate*m.qty)+'</td></tr>'}).join("");
+ var terms=d.terms.length?'<div class="paper-terms"><b>Terms &amp; Conditions</b><ol>'+d.terms.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol></div>':"";
+ $("preview").innerHTML='<div class="paper-top"><span>GST NO: '+esc(d.company.gst)+'</span><span>CELL: '+esc(d.company.cell)+'</span></div><div class="paper-title"><h2>'+esc(d.company.name)+'</h2><p>'+esc(d.company.tagline)+'</p><p>'+esc(d.company.address)+'</p></div><div class="paper-rule"></div><p style="text-align:center;font-size:12px;font-weight:bold">QUOTATION</p><div class="paper-meta"><span>Quotation No: '+esc(d.no||"-")+'</span><span>Date: '+dateDisplay(d.date)+'</span></div><div class="paper-customer"><b>To:</b> '+esc(d.customer||"-")+'<br><b>Address:</b> '+esc(d.address||"-")+(d.info?'<br><b>Additional Information:</b> '+esc(d.info):"")+'</div><table class="paper-table"><colgroup><col style="width:8%"><col style="width:34%"><col style="width:12%"><col style="width:24%"><col style="width:22%"></colgroup><thead><tr><th>S.No</th><th>Material Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>'+rows+'</tbody></table><div class="paper-total"><b>Subtotal: Rs. '+money(total(d))+'</b><br>GST: Extra as applicable<br><b>Total: Rs. '+money(total(d))+' + GST</b></div>'+terms+'<div class="paper-sign">FOR '+esc(d.company.name)+'<br><br>AUTHORISED SIGNATORY</div>';
+ var pages=d.materials.length<=21?1:1+Math.ceil((d.materials.length-21)/29);$("pageCount").textContent=pages+" page"+(pages===1?"":"s")+" · "+d.materials.length+" materials";
+}
+/* ---- Self-contained A4 PDF (vector Helvetica = Arial metrics, tabular digits) ---- */
+var FONT_W={
+R:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+B:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]};
+function sanitize(s){return String(s==null?"":s).replace(/₹\s*/g,"Rs. ").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/•/g,"-").replace(/…/g,"...").replace(/\u00A0/g," ").replace(/\t/g," ").split("").filter(function(ch){var c=ch.charCodeAt(0);return c===10||(c>=32&&c<=255)}).join("")}
+function pdfEscape(s){var out="";for(var i=0;i<s.length;i++){var ch=s.charAt(i),c=s.charCodeAt(i);if(ch==="\\"||ch==="("||ch===")")out+="\\"+ch;else if(c>126){var o=c.toString(8);out+="\\"+("000"+o).slice(-3)}else out+=ch}return out}
+function textW(t,bold,size,spacing){var w=FONT_W[bold?"B":"R"],sum=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);sum+=(c>=32&&c<=126)?w[c-32]:500}return sum*size/1000+(spacing||0)*t.length}
+function wrapText(text,bold,size,maxW){var lines=[];String(text).split("\n").forEach(function(para){var words=para.trim().split(/\s+/).filter(Boolean);if(!words.length){lines.push("");return}var line="";words.forEach(function(word){while(textW(word,bold,size)>maxW&&word.length>1){var cut=word.length-1;while(cut>1&&textW(word.slice(0,cut),bold,size)>maxW)cut--;if(line){lines.push(line);line=""}lines.push(word.slice(0,cut));word=word.slice(cut)}var trial=line?line+" "+word:word;if(textW(trial,bold,size)<=maxW||!line)line=trial;else{lines.push(line);line=word}});if(line)lines.push(line)});return lines}
+function makePdf(d){
+ /* Layout mirrors the on-page preview exactly: same header, colours,
+    bordered table column proportions, totals, terms and signature. */
+ var W=595.28,H=841.89,M=48,CW=W-M*2,LIMIT=H-50;
+ var RED="0.545 0.118 0.176",GREEN="0.090 0.294 0.220",INK="0.125 0.145 0.169",
+     HDRBG="0.929 0.949 0.937",HBORDER="0.851 0.882 0.863",CBORDER="0.882 0.898 0.914",
+     MUTED="0.412 0.447 0.490";
+ var pages=[[]],cur=0,y=0;
+ function num(n){return Math.round(n*100)/100}
+ function text(t,x,yTop,size,bold,color,align,spacing){t=sanitize(t);if(!t)return;var w=textW(t,bold,size,spacing||0);if(align==="center")x-=w/2;else if(align==="right")x-=w;pages[cur].push("BT /"+(bold?"F2":"F1")+" "+num(size)+" Tf "+color+" rg "+num(spacing||0)+" Tc "+num(x)+" "+num(H-yTop)+" Td ("+pdfEscape(t)+") Tj ET")}
+ function fitSize(t,bold,size,maxW,spacing){var w=textW(sanitize(t),bold,size,spacing||0);return w>maxW?Math.max(6.5,size*maxW/w):size}
+ function textFit(t,x,yTop,size,bold,color,align,maxW,spacing){text(t,x,yTop,fitSize(t,bold,size,maxW,spacing),bold,color,align,spacing)}
+ function line(x1,yTop,x2,color,w){pages[cur].push(color+" RG "+w+" w "+num(x1)+" "+num(H-yTop)+" m "+num(x2)+" "+num(H-yTop)+" l S")}
+ function vline(x,yTop,h,color,w){pages[cur].push(color+" RG "+w+" w "+num(x)+" "+num(H-yTop)+" m "+num(x)+" "+num(H-yTop-h)+" l S")}
+ function rect(x,yTop,w,h,fill){pages[cur].push(fill+" rg "+num(x)+" "+num(H-yTop-h)+" "+num(w)+" "+num(h)+" re f")}
+ function newPage(){pages.push([]);cur=pages.length-1;
+  textFit(d.company.name,M,48,12.5,true,RED,"left",CW-110,0.3);
+  text("QUOTATION",W-M,48,10,true,INK,"right",0.3);
+  line(M,60,W-M,RED,1.2);y=86}
+ function ensure(h){if(y+h>LIMIT){newPage();return true}return false}
+ /* header — GST left / CELL right, centred red name, green tagline + address */
+ textFit("GST NO: "+(d.company.gst||"-"),M,50,10,true,GREEN,"left",CW/2-6);
+ textFit("CELL: "+(d.company.cell||"-"),W-M,50,10,true,GREEN,"right",CW/2-6);
+ textFit(d.company.name,W/2,90,24,true,RED,"center",CW,0.5);
+ textFit(d.company.tagline,W/2,113,11.5,false,GREEN,"center",CW);
+ var addrLines=wrapText(sanitize(d.company.address),false,11,CW);
+ addrLines.forEach(function(ln,i){text(ln,W/2,130+i*15,11,false,GREEN,"center")});
+ var ruleY=130+Math.max(0,addrLines.length-1)*15+16;
+ line(M,ruleY,W-M,RED,1.6);
+ text("QUOTATION",W/2,ruleY+30,13.5,true,INK,"center",0.4);
+ y=ruleY+56;
+ textFit("Quotation No: "+(d.no||"-"),M,y,11,false,INK,"left",CW*0.55);
+ text("Date: "+dateDisplay(d.date),W-M,y,11,false,INK,"right");
+ y+=24;
+ /* customer block — bold label, regular value, wraps like the preview */
+ function cust(label,val){
+  if(!val)return;
+  var labelW=textW(label,true,11.5),first=true;
+  String(val).split("\n").forEach(function(para){
+   var words=sanitize(para).trim().split(/\s+/).filter(Boolean);
+   if(!words.length)words=[""];
+   var lineTxt="";
+   function flush(){
+    ensure(17);
+    if(first){text(label,M,y,11.5,true,INK,"left");text(lineTxt,M+labelW,y,11.5,false,INK,"left");first=false}
+    else text(lineTxt,M,y,11.5,false,INK,"left");
+    y+=16.5;lineTxt="";
+   }
+   words.forEach(function(word){
+    var maxW=first?CW-labelW:CW;
+    while(textW(word,false,11.5)>maxW&&word.length>1){
+     var cut=word.length-1;
+     while(cut>1&&textW(word.slice(0,cut),false,11.5)>maxW)cut--;
+     if(lineTxt)flush();
+     lineTxt=word.slice(0,cut);flush();word=word.slice(cut);maxW=CW;
+    }
+    var trial=lineTxt?lineTxt+" "+word:word;
+    if(textW(trial,false,11.5)<=maxW||!lineTxt)lineTxt=trial;
+    else{flush();lineTxt=word}
+   });
+   flush();
+  });
+ }
+ cust("To: ",d.customer||"-");
+ cust("Address: ",d.address||"-");
+ if(d.info)cust("Additional Information: ",d.info);
+ y+=12;
+ /* bordered table — same column proportions as the preview (8/34/12/24/22%) */
+ var COL=[M,M+CW*0.08,M+CW*0.42,M+CW*0.54,M+CW*0.78,W-M];
+ function gridRow(h,border){
+  COL.forEach(function(x){vline(x,y,h,border,0.7)});
+  line(M,y+h,W-M,border,0.7);
+ }
+ function tableHeader(){
+  rect(M,y,CW,24,HDRBG);
+  line(M,y,W-M,HBORDER,0.7);
+  gridRow(24,HBORDER);
+  var base=y+16;
+  text("S.No",COL[0]+6,base,10,true,GREEN,"left");
+  text("Material Description",COL[1]+6,base,10,true,GREEN,"left");
+  text("Qty",COL[3]-6,base,10,true,GREEN,"right");
+  text("Rate",COL[4]-6,base,10,true,GREEN,"right");
+  text("Amount",COL[5]-6,base,10,true,GREEN,"right");
+  y+=24;
+ }
+ ensure(60);tableHeader();
+ d.materials.forEach(function(m,i){
+  var nameLines=wrapText(sanitize(m.name),false,10.5,COL[2]-COL[1]-12);
+  var rowH=Math.max(22.5,nameLines.length*13.5+9);
+  if(ensure(rowH))tableHeader();
+  gridRow(rowH,CBORDER);
+  var base=y+15.5;
+  textFit(String(i+1),COL[0]+6,base,10.5,false,INK,"left",COL[1]-COL[0]-10);
+  nameLines.forEach(function(ln,j){text(ln,COL[1]+6,base+j*13.5,10.5,false,INK,"left")});
+  textFit(money(m.qty),COL[3]-6,base,10.5,false,INK,"right",COL[3]-COL[2]-12);
+  textFit("Rs. "+money(m.rate)+" + GST",COL[4]-6,base,10.5,false,INK,"right",COL[4]-COL[3]-12);
+  textFit("Rs. "+money(m.rate*m.qty),COL[5]-6,base,10.5,false,INK,"right",COL[5]-COL[4]-12);
+  y+=rowH;
+ });
+ /* totals — single right-aligned lines under the Amount column, as previewed */
+ y+=18;ensure(54);
+ textFit("Subtotal: Rs. "+money(total(d)),W-M,y,11.5,true,INK,"right",CW);y+=18;
+ text("GST: Extra as applicable",W-M,y,11,false,INK,"right");y+=19;
+ textFit("Total: Rs. "+money(total(d))+" + GST",W-M,y,11.5,true,INK,"right",CW);y+=6;
+ /* terms */
+ if(d.terms.length){
+  y+=16;ensure(36);
+  text("Terms & Conditions",M,y,11.5,true,INK,"left");y+=19;
+  d.terms.forEach(function(t,i){
+   wrapText(sanitize(t),false,10.5,CW-24).forEach(function(ln,j){
+    ensure(15);
+    if(j===0)text((i+1)+".",M+2,y,10.5,false,INK,"left");
+    text(ln,M+24,y,10.5,false,INK,"left");y+=15;
+   });
+   y+=4;
+  });
+ }
+ /* signature — right-aligned, same spacing as the preview */
+ y+=22;ensure(58);
+ textFit("FOR "+d.company.name,W-M,y,11,true,INK,"right",CW,0.3);
+ text("AUTHORISED SIGNATORY",W-M,y+52,10.5,true,INK,"right",0.3);
+ /* page numbers only when the quotation runs to more than one page */
+ var totalPages=pages.length;
+ if(totalPages>1)for(var pi=0;pi<totalPages;pi++){cur=pi;
+  text("Page "+(pi+1)+" of "+totalPages,W-M,H-28,8.5,false,MUTED,"right");}
+ /* assemble */
+ var objects=[];
+ objects.push("<< /Type /Catalog /Pages 2 0 R >>");
+ objects.push("<< /Type /Pages /Kids ["+pages.map(function(_,i){return (5+i*2)+" 0 R"}).join(" ")+"] /Count "+pages.length+" >>");
+ objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ pages.forEach(function(ops,i){var cid=6+i*2;
+  objects.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+cid+" 0 R >>");
+  var stream=ops.join("\n");objects.push("<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream");});
+ objects.push("<< /Title (A STAR ENTERPRISES - Quotation) /Author (A STAR ENTERPRISES) /Creator (A STAR Quotation Generator) >>");
+ var infoId=objects.length,out="%PDF-1.4\n",offsets=[];
+ objects.forEach(function(body,i){offsets.push(out.length);out+=(i+1)+" 0 obj\n"+body+"\nendobj\n"});
+ var xref=out.length;
+ out+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
+ offsets.forEach(function(off){out+=("0000000000"+off).slice(-10)+" 00000 n \n"});
+ out+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R /Info "+infoId+" 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+ return new Blob([out],{type:"application/pdf"});
+}
+function quotationText(d){var lines=[d.company.name,d.company.tagline,d.company.address,"GST NO: "+d.company.gst+" | CELL: "+d.company.cell,"","QUOTATION","Date: "+dateDisplay(d.date),"Quotation No: "+(d.no||"-"),"Customer: "+(d.customer||"-"),"Address: "+(d.address||"-")];if(d.info)lines.push("Additional information: "+d.info);lines.push("");d.materials.forEach(function(m,i){lines.push((i+1)+". "+m.name+" | Qty "+money(m.qty)+" | Rs. "+money(m.rate)+" + GST | Amount Rs. "+money(m.rate*m.qty))});lines.push("","Subtotal: Rs. "+money(total(d)),"GST extra as applicable","Total: Rs. "+money(total(d))+" + GST");if(d.terms.length){lines.push("","Terms:");d.terms.forEach(function(t,i){lines.push((i+1)+". "+t)})}lines.push("","FOR "+d.company.name,"AUTHORISED SIGNATORY");return lines.join("\n")}
+/* ---- Keep Download / Open / Print / WhatsApp as real links, always fresh ---- */
+function setPdfLinks(url){
+ ["download","openPdf","printPdf"].forEach(function(id){var a=$(id);
+  if(url){a.href=url;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}});
+ var wa=$("whatsapp");
+ if(url){wa.removeAttribute("aria-disabled")}else{wa.setAttribute("aria-disabled","true")}
+}
+function refreshOutputs(){
+ var d=collect();
+ lastText=quotationText(d);
+ $("whatsapp").href="https://api.whatsapp.com/send?text="+encodeURIComponent(lastText);
+ if(!d.materials.length){pdfBlob=null;if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;setPdfLinks(null);return null}
+ pdfBlob=makePdf(d);
+ var old=pdfUrl;pdfUrl=URL.createObjectURL(pdfBlob);setPdfLinks(pdfUrl);
+ if(old)URL.revokeObjectURL(old);
+ return d;
+}
+var refreshTimer=null;
+function scheduleRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(refreshOutputs,300)}
+document.addEventListener("input",function(e){if(e.target&&e.target.id!=="copyArea")scheduleRefresh()});
+["download","openPdf","printPdf","whatsapp"].forEach(function(id){
+ $(id).addEventListener("click",function(e){
+  if(this.getAttribute("aria-disabled")==="true"){e.preventDefault();say("Add at least one material first, then tap Generate PDF & Preview.");$("addMaterial").scrollIntoView({block:"center"});return}
+  refreshOutputs(); /* make sure the link the user is tapping holds the latest quotation */
+  if(id==="printPdf")say("PDF opened in a new tab. Use the browser or iOS share menu there and choose Print.");
+ });
+});
+function noMaterials(){say("Add at least one material before generating the quotation.");$("addMaterial").scrollIntoView({block:"center"})}
+function generate(){
+ var d=refreshOutputs();
+ if(!d){noMaterials();return null}
+ renderPreview(d);
+ say("PDF ready. Tap Share to send it on WhatsApp, or use Download PDF / Open PDF.");
+ return d;
+}
+$("generate").onclick=function(){var d=generate();if(d)$("preview").scrollIntoView({block:"start",behavior:"smooth"})};
+$("sharePdf").onclick=function(){
+ var d=refreshOutputs();
+ if(!d){noMaterials();return}
+ renderPreview(d);
+ var file=null;
+ try{file=new File([pdfBlob],"A-Star-Quotation.pdf",{type:"application/pdf"})}catch(e){file=null}
+ var canFile=false;
+ try{canFile=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){canFile=false}
+ if(!canFile){say("File sharing is unavailable here. Tap Open PDF, then use the iPhone Share icon to send it on WhatsApp — or use the WhatsApp button to send the quotation as text.");return}
+ navigator.share({files:[file],title:"A STAR ENTERPRISES Quotation",text:"Quotation from A STAR ENTERPRISES"}).then(function(){
+  say("Sharing finished. If you picked a WhatsApp contact, the PDF was sent to them.");
+ }).catch(function(e){
+  if(e&&e.name==="AbortError"){say("Sharing cancelled — nothing was sent.");return}
+  say("Sharing was blocked here. Tap Open PDF and use the iOS Share icon, or use the WhatsApp button to send the quotation as text.");
+ });
+};
+function showCopyBox(){var box=$("copyBox");box.classList.remove("hidden");var ta=$("copyArea");ta.value=lastText;ta.scrollIntoView({block:"nearest"});try{ta.focus({preventScroll:true});ta.select()}catch(e){}}
+$("copyText").onclick=function(){
+ var d=refreshOutputs();
+ if(!d){noMaterials();return}
+ function fallback(){
+  showCopyBox();
+  var ok=false;
+  try{ok=document.execCommand("copy")}catch(e){ok=false}
+  say(ok?"Quotation text copied. Paste it in WhatsApp.":"Copy is blocked by this browser. Press and hold the text below to copy it, then paste it in WhatsApp.");
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(lastText).then(function(){say("Quotation text copied. Paste it in WhatsApp.")}).catch(fallback);
+ }else fallback();
+};
+$("qdate").value=today();
+fillCompany();renderMaterials();renderTerms();
+refreshOutputs();
+})();
+</script>
+</body></html>
